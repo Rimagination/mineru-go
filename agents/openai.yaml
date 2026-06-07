@@ -1,0 +1,4 @@
+interface:
+  display_name: "MinerU Go"
+  short_description: "Convert documents with MinerU API"
+  default_prompt: "Use $mineru-go to convert this document through the MinerU API. Ask whether the user wants fast Markdown or full structured extraction when the output need is unclear."
