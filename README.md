@@ -4,7 +4,7 @@
 
 ## 中文
 
-MinerU Go 是一个 Codex 技能和 Python 辅助脚本，用于通过 MinerU API 转换 PDF、图片、Office 文档等资料。
+MinerU Go 是一个面向多种智能体的 Skill 包，适用于 Codex、Claude Code、OpenClaw、Hermes 等支持安装 GitHub Skill 的智能体。它内置 Python 辅助脚本，用于通过 MinerU API 转换 PDF、图片、Office 文档等资料。
 
 它支持两种常见需求：
 
@@ -28,13 +28,27 @@ MinerU Go 是一个 Codex 技能和 Python 辅助脚本，用于通过 MinerU AP
 
 `--api-mode auto` 会根据命令参数推断安全路线：Markdown-only 且符合条件的任务可走 Agent；结构化需求会走 Precision。若用户需求不明确，请先决定输出产物，速度只是优化项，不是主契约。
 
-### 安装为 Codex 技能
+### 一句话安装
 
-```powershell
-git clone https://github.com/Rimagination/mineru-go.git "$env:USERPROFILE\.codex\skills\mineru-go"
+把下面这句话发给你的智能体：
+
+```text
+帮我安装这个skill: [Rimagination/mineru-go](https://github.com/Rimagination/mineru-go)
 ```
 
-重启 Codex 会话后，可以直接让 Codex 使用 `$mineru-go`，或在请求 MinerU 文档转换时自动加载此技能。
+安装后，你可以让智能体使用 `mineru-go` 转换文档。若智能体的 Skill 安装器要求确认位置或权限，按它的提示确认即可。
+
+### 兼容智能体
+
+本仓库采用通用 Skill 结构：`SKILL.md` 负责告诉智能体何时使用、如何选择 API；`scripts/` 负责实际调用 MinerU API；`README.md` 面向用户说明安装和使用。
+
+支持范围：
+
+- Codex
+- Claude Code
+- OpenClaw
+- Hermes
+- 其他能从 GitHub 安装或读取 `SKILL.md` 的智能体
 
 ### 直接使用脚本
 
@@ -89,7 +103,7 @@ Precision 模式：
 python .\scripts\mineru_api_convert.py "C:\path\document.pdf" -o "C:\path\mineru-output" --api-mode auto
 ```
 
-作为 Codex 技能使用时，如果用户只说“转换一下”但没有说明要 Markdown 还是完整结构化结果，应该先问一句：
+作为智能体 Skill 使用时，如果用户只说“转换一下”但没有说明要 Markdown 还是完整结构化结果，应该先问一句：
 
 ```text
 你想要快速 Markdown-only 转换，还是包含 Markdown、JSON sidecar 和 assets 的完整结构化解析？
@@ -117,7 +131,7 @@ python .\scripts\mineru_api_convert.py --save-token
 python .\scripts\mineru_api_convert.py --check-token
 ```
 
-脚本会把 token 保存为 Windows 用户级环境变量 `MINERU_API_TOKEN`。如果其他终端或 Codex 会话暂时看不到，重启对应进程即可。
+脚本会把 token 保存为 Windows 用户级环境变量 `MINERU_API_TOKEN`。如果其他终端或智能体会话暂时看不到，重启对应进程即可。
 
 手动 PowerShell 方式：
 
@@ -220,7 +234,7 @@ python .\scripts\mineru_api_convert.py --save-token
 python .\scripts\mineru_api_convert.py --check-token
 ```
 
-必要时重启终端或 Codex 会话。
+必要时重启终端或智能体会话。
 
 **Auto 模式走了 Agent，但我需要结构化结果？**
 
@@ -252,7 +266,7 @@ MIT
 
 ## English
 
-MinerU Go is a Codex skill and Python helper for converting documents with the MinerU API.
+MinerU Go is a multi-agent skill package for Codex, Claude Code, OpenClaw, Hermes, and other agents that can install GitHub skills. It includes a Python helper for converting documents with the MinerU API.
 
 It supports two common workflows:
 
@@ -276,13 +290,27 @@ The key rule: **Agent Lightweight API only outputs Markdown.** If you need JSON,
 
 `--api-mode auto` uses command-line flags to infer the safest route: Markdown-only eligible jobs can use Agent, while structure-heavy jobs use Precision. If the request is ambiguous, decide the output need first; speed is an optimization, not the main contract.
 
-### Install As A Codex Skill
+### One-Sentence Install
 
-```powershell
-git clone https://github.com/Rimagination/mineru-go.git "$env:USERPROFILE\.codex\skills\mineru-go"
+Send this sentence to your agent:
+
+```text
+帮我安装这个skill: [Rimagination/mineru-go](https://github.com/Rimagination/mineru-go)
 ```
 
-Then start a new Codex session and ask for `$mineru-go`, or let Codex load it when you request MinerU document conversion.
+After installation, ask your agent to use `mineru-go` for document conversion. If the agent asks for location or permission confirmation, follow its prompt.
+
+### Compatible Agents
+
+This repository uses a generic skill structure: `SKILL.md` tells the agent when and how to use the skill, `scripts/` performs MinerU API calls, and `README.md` explains installation and usage for humans.
+
+Supported targets include:
+
+- Codex
+- Claude Code
+- OpenClaw
+- Hermes
+- other agents that can install GitHub skills or read `SKILL.md`
 
 ### Use The Helper Directly
 
@@ -337,7 +365,7 @@ Auto mode is the default:
 python .\scripts\mineru_api_convert.py "C:\path\document.pdf" -o "C:\path\mineru-output" --api-mode auto
 ```
 
-When using this as a Codex skill, ambiguous requests should trigger one short question:
+When using this as an agent skill, ambiguous requests should trigger one short question:
 
 ```text
 Do you want a fast Markdown-only conversion, or full structured extraction with Markdown, JSON sidecars, and assets?
@@ -365,7 +393,7 @@ python .\scripts\mineru_api_convert.py --save-token
 python .\scripts\mineru_api_convert.py --check-token
 ```
 
-The helper stores the token as the Windows user-level `MINERU_API_TOKEN`. If another terminal or Codex session cannot see it immediately, restart that process.
+The helper stores the token as the Windows user-level `MINERU_API_TOKEN`. If another terminal or agent session cannot see it immediately, restart that process.
 
 Manual PowerShell alternative:
 
@@ -468,7 +496,7 @@ python .\scripts\mineru_api_convert.py --save-token
 python .\scripts\mineru_api_convert.py --check-token
 ```
 
-Restart your terminal or Codex session if needed.
+Restart your terminal or agent session if needed.
 
 **Auto mode chose Agent but you needed structure**
 

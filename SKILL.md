@@ -11,12 +11,14 @@ This skill is for MinerU API document conversion. Default to `auto` API routing:
 
 Use this for PDF/article/report conversion, OCR, table/formula extraction, image extraction, layout JSON, RAG ingestion, and PPT-ready document preprocessing.
 
+This skill is agent-agnostic. It is intended for Codex, Claude Code, OpenClaw, Hermes, and other agents that can install a GitHub skill or read a `SKILL.md` file. Resolve script paths relative to the installed skill/repository directory.
+
 ## API Routing
 
 Preferred helper command:
 
 ```powershell
-python "$env:USERPROFILE\.codex\skills\mineru-go\scripts\mineru_api_convert.py" "C:\path\document.pdf" -o "C:\path\mineru-output"
+python .\scripts\mineru_api_convert.py "C:\path\document.pdf" -o "C:\path\mineru-output"
 ```
 
 The helper defaults to `--api-mode auto`.
@@ -45,8 +47,8 @@ Use **Precision Extract API** when any are true:
 Force a route only when needed:
 
 ```powershell
-python "$env:USERPROFILE\.codex\skills\mineru-go\scripts\mineru_api_convert.py" "C:\path\document.pdf" --api-mode agent
-python "$env:USERPROFILE\.codex\skills\mineru-go\scripts\mineru_api_convert.py" "C:\path\document.pdf" --api-mode precision
+python .\scripts\mineru_api_convert.py "C:\path\document.pdf" --api-mode agent
+python .\scripts\mineru_api_convert.py "C:\path\document.pdf" --api-mode precision
 ```
 
 Agent Lightweight API configuration:
@@ -81,16 +83,16 @@ When a first-time user has no token, guide them through this exact flow:
 4. Save it once with the interactive helper:
 
 ```powershell
-python "$env:USERPROFILE\.codex\skills\mineru-go\scripts\mineru_api_convert.py" --save-token
+python .\scripts\mineru_api_convert.py --save-token
 ```
 
 5. Verify configuration without revealing the token:
 
 ```powershell
-python "$env:USERPROFILE\.codex\skills\mineru-go\scripts\mineru_api_convert.py" --check-token
+python .\scripts\mineru_api_convert.py --check-token
 ```
 
-The helper stores the token as the Windows user-level `MINERU_API_TOKEN`, updates the current helper process environment, and never prints the token. A newly saved user environment variable may require restarting Codex or PowerShell before other processes can see it.
+The helper stores the token as the Windows user-level `MINERU_API_TOKEN`, updates the current helper process environment, and never prints the token. A newly saved user environment variable may require restarting the agent session or PowerShell before other processes can see it.
 
 Do not ask the user to paste the token into chat. Do not print, summarize, log, or commit token values. Avoid command-line literals such as `--token YOUR_TOKEN` except for deliberate one-off debugging, because shell history and process listings can expose them.
 
@@ -113,7 +115,7 @@ If using `.mineru_token`, ensure it is private and ignored by git before creatin
 Before Precision conversion, check for a token without printing it. The helper can do this directly:
 
 ```powershell
-python "$env:USERPROFILE\.codex\skills\mineru-go\scripts\mineru_api_convert.py" --check-token
+python .\scripts\mineru_api_convert.py --check-token
 ```
 
 Token lookup order:
@@ -123,17 +125,17 @@ Token lookup order:
 3. Windows user environment registry values for those names
 4. `.mineru_token` in the working directory, output directory, or source file directory
 
-On Windows, if a user-level environment variable was set after the current Codex session started, it may not appear in the process environment. The helper reads the Windows user environment registry as a fallback, but never prints the token.
+On Windows, if a user-level environment variable was set after the current agent session started, it may not appear in the process environment. The helper reads the Windows user environment registry as a fallback, but never prints the token.
 
 If no token is available and Precision is required, stop conversion and walk the user through **First Use: Token Setup**. In `auto` mode, the helper may still use Agent Lightweight API without a token when the input is eligible.
 
-If the user has already created a token and asks Codex to store it, prefer the interactive helper above. If they explicitly provide the token in another secure local channel, save it to user-level `MINERU_API_TOKEN`, verify with `--check-token`, and do not echo the token in any command output or response.
+If the user has already created a token and asks the agent to store it, prefer the interactive helper above. If they explicitly provide the token in another secure local channel, save it to user-level `MINERU_API_TOKEN`, verify with `--check-token`, and do not echo the token in any command output or response.
 
 For non-interactive local terminal setup without putting the token in shell history:
 
 ```powershell
 $token = Read-Host "Paste MinerU API token"
-$token | python "$env:USERPROFILE\.codex\skills\mineru-go\scripts\mineru_api_convert.py" --save-token-stdin
+$token | python .\scripts\mineru_api_convert.py --save-token-stdin
 Remove-Variable token
 ```
 
