@@ -33,7 +33,7 @@ MinerU Go 是一个面向多种智能体的 Skill 包，适用于 Codex、Claude
 把下面这句话发给你的智能体：
 
 ```text
-帮我安装这个skill: [Rimagination/mineru-go](https://github.com/Rimagination/mineru-go)
+帮我安装这个skill: https://github.com/Rimagination/mineru-go
 ```
 
 安装后，你可以让智能体使用 `mineru-go` 转换文档。若智能体的 Skill 安装器要求确认位置或权限，按它的提示确认即可。
@@ -295,7 +295,7 @@ The key rule: **Agent Lightweight API only outputs Markdown.** If you need JSON,
 Send this sentence to your agent:
 
 ```text
-帮我安装这个skill: [Rimagination/mineru-go](https://github.com/Rimagination/mineru-go)
+帮我安装这个skill: https://github.com/Rimagination/mineru-go
 ```
 
 After installation, ask your agent to use `mineru-go` for document conversion. If the agent asks for location or permission confirmation, follow its prompt.
