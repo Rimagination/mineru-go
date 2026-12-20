@@ -2,6 +2,12 @@
 
 [中文](#中文) | [English](#english)
 
+**用 MinerU 把 PDF、图片和 Office 文档转成 Markdown。** 阅读和摘要可以选轻量解析。需要表格、公式、图片或版面坐标时，选精准解析并保留 JSON。
+
+**Convert PDFs to Markdown with the MinerU API.** Use the lightweight route for text summaries. Choose structured parsing when you need JSON, figure assets, table structure or page coordinates for RAG and slide generation.
+
+文件会发送到所选的 MinerU 服务。处理未公开稿件前，请先确认可以上传。Check that you have permission to send the document to the service.
+
 ## 中文
 
 MinerU Go 是一个面向多种智能体的 Skill 包，适用于 Codex、Claude Code、OpenClaw、Hermes 等支持安装 GitHub Skill 的智能体。它内置 Python 辅助脚本，用于通过 MinerU API 转换 PDF、图片、Office 文档等资料。
