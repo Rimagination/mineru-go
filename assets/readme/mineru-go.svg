@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192" role="img" aria-labelledby="title desc">
+  <title id="title">MinerU Go</title>
+  <desc id="desc">A document with columns and a table becomes structured Markdown.</desc>
+  <defs>
+    <linearGradient id="field" x1="0" y1="0" x2=".7" y2="1">
+      <stop stop-color="#6348CA"/>
+      <stop offset="1" stop-color="#282455"/>
+    </linearGradient>
+    <clipPath id="tile"><rect x="4" y="4" width="184" height="184" rx="44"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="url(#field)" d="M0 0H192V192H0z"/>
+    <path fill="#C6B9FF" opacity=".26" d="M35 48 121 25l28 98-88 31z"/>
+    <path fill="#140D44" opacity=".32" d="M44 53q0-12 12-12h54l32 31v69q0 12-12 12H56q-12 0-12-12Z"/>
+    <path fill="#FAF9FF" d="M44 47q0-12 12-12h54l32 31v69q0 12-12 12H56q-12 0-12-12Z"/>
+    <path fill="#C3B9F6" d="M110 35v21q0 10 11 10h21Z"/>
+    <path stroke="#514294" stroke-width="7" d="M61 56h30"/>
+    <path stroke="#ACA4D9" stroke-width="5" d="M61 72h32m-32 12h46"/>
+    <g stroke="#8C7CCF" stroke-width="3.5" fill="#E7E2FF">
+      <rect x="60" y="97" width="39" height="32" rx="3"/><path d="M60 109h36M75 98v29"/>
+    </g>
+    <rect x="81" y="93" width="88" height="65" rx="15" fill="#272053"/>
+    <rect x="85" y="97" width="80" height="57" rx="12" fill="#75E3DA"/>
+    <path d="M98 137v-23l13 14 12-14v23m20-23v23m-8-8 8 9 8-9" stroke="#282455" stroke-width="6" fill="none"/>
+  </g>
+</svg>

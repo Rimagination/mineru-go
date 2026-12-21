@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/readme/mineru-go.svg" alt="MinerU Go" width="116">
+</p>
+
 # MinerU Go
 
 [简体中文](./README.md) · **English**
