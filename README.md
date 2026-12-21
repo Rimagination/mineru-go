@@ -2,6 +2,8 @@
   <img src="assets/readme/mineru-go.svg" alt="MinerU Go" width="116">
 </p>
 
+<div align="center">
+
 # MinerU Go
 
 **简体中文** · [English](./README.en.md)
@@ -13,6 +15,8 @@
 **上传前**请确认文档可以发送到所选的 MinerU 服务，尤其是未公开稿件。
 
 [快速开始](#快速开始) · [解析示例](#解析示例) · [输出结构](#输出结构) · [常见问题](#常见问题)
+
+</div>
 
 ## 应该选择哪个 API？
 

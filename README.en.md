@@ -2,6 +2,8 @@
   <img src="assets/readme/mineru-go.svg" alt="MinerU Go" width="116">
 </p>
 
+<div align="center">
+
 # MinerU Go
 
 [简体中文](./README.md) · **English**
@@ -11,6 +13,8 @@
 **Before uploading**, confirm that you may send the document to the selected MinerU service. This matters especially for unpublished manuscripts.
 
 [Quick start](#quick-start) · [Examples](#examples) · [Output layout](#output-layout) · [Troubleshooting](#troubleshooting)
+
+</div>
 
 ## Which API Should I Use?
 
